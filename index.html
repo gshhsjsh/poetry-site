@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="pageTitle">ديوان القصائد</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="overlay"></div>
+    
+    <header>
+        <nav>
+            <div class="logo" id="siteLogo">📜 ديوان القصائد</div>
+            <ul>
+                <li><a href="#home" class="active">الرئيسية</a></li>
+                <li><a href="#poems">القصائد</a></li>
+                <li><a href="#about">عن الموقع</a></li>
+                <li><a href="admin.html" class="admin-link">الإدارة</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <h1 id="heroTitle">ديوان القصائد العربية</h1>
+                <p id="heroDescription">مجموعة من أجمل القصائد والأشعار العربية</p>
+                <a href="#poems" class="btn">تصفح القصائد</a>
+            </div>
+        </section>
+
+        <section id="poems" class="poems-section">
+            <h2>القصائد</h2>
+            <div class="poems-container" id="poemsContainer">
+                <!-- القصائد ستُحمّل هنا -->
+            </div>
+        </section>
+
+        <section id="about" class="about-section">
+            <h2>عن الموقع</h2>
+            <p id="aboutText">موقع ديوان القصائد هو منصة لعرض أجمل القصائد والأشعار العربية من مختلف العصور. نهدف إلى الحفاظ على التراث الشعري العربي ونشره للأجيال القادمة.</p>
+        </section>
+    </main>
+
+    <footer>
+        <p id="footerText">جميع الحقوق محفوظة © 2026 ديوان القصائد</p>
+    </footer>
+
+    <!-- Modal لعرض القصيدة كاملة -->
+    <div id="poemModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="modalTitle"></h2>
+            <p class="poet-name" id="modalPoet"></p>
+            <div class="poem-text" id="modalText"></div>
+        </div>
+    </div>
+
+    <script src="js/settings-data.js"></script>
+    <script src="js/poems-data.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

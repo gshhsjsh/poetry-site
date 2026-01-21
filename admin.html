@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم - ديوان القصائد</title>
+    <link rel="stylesheet" href="css/admin.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="overlay"></div>
+
+    <!-- صفحة تسجيل الدخول -->
+    <div id="loginPage" class="login-container">
+        <div class="login-box">
+            <h1>🔐 تسجيل الدخول</h1>
+            <p>لوحة تحكم ديوان القصائد</p>
+            
+            <form id="loginForm">
+                <div class="input-group">
+                    <label>اسم المستخدم</label>
+                    <input type="text" id="username" required placeholder="أدخل اسم المستخدم">
+                </div>
+                <div class="input-group">
+                    <label>كلمة المرور</label>
+                    <input type="password" id="password" required placeholder="أدخل كلمة المرور">
+                </div>
+                <div id="loginError" class="error-msg"></div>
+                <button type="submit" class="btn-login">دخول</button>
+            </form>
+            
+            <a href="index.html" class="back-link">← العودة للموقع</a>
+        </div>
+    </div>
+
+    <!-- لوحة التحكم -->
+    <div id="adminPanel" class="admin-panel" style="display: none;">
+        <header class="admin-header">
+            <h1>📜 لوحة التحكم</h1>
+            <div class="header-actions">
+                <span id="welcomeUser">مرحباً، الأدمن</span>
+                <button onclick="logout()" class="btn-logout">تسجيل خروج</button>
+            </div>
+        </header>
+
+        <!-- التبويبات -->
+        <div class="tabs-container">
+            <button class="tab-btn active" onclick="switchTab('poems')">📝 القصائد</button>
+            <button class="tab-btn" onclick="switchTab('settings')">⚙️ إعدادات الموقع</button>
+        </div>
+
+        <main class="admin-main">
+            <!-- قسم القصائد -->
+            <div id="poemsTab" class="tab-content active">
+                <div class="stats-bar">
+                    <div class="stat-card">
+                        <span class="stat-number" id="totalPoems">0</span>
+                        <span class="stat-label">إجمالي القصائد</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number" id="totalPoets">0</span>
+                        <span class="stat-label">عدد الشعراء</span>
+                    </div>
+                </div>
+
+                <div class="action-bar">
+                    <h2>إدارة القصائد</h2>
+                    <button onclick="openAddModal()" class="btn-add">+ إضافة قصيدة جديدة</button>
+                </div>
+
+                <div class="poems-table-container">
+                    <table class="poems-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>عنوان القصيدة</th>
+                                <th>الشاعر</th>
+                                <th>الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody id="poemsTableBody">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- قسم الإعدادات -->
+            <div id="settingsTab" class="tab-content">
+                <div class="settings-section">
+                    <h2>🎨 إعدادات المظهر</h2>
+                    
+                    <!-- خلفية الموقع -->
+                    <div class="setting-group">
+                        <h3>خلفية الموقع</h3>
+                        <div class="bg-options" id="bgOptions">
+                            <!-- سيتم تحميلها بـ JavaScript -->
+                        </div>
+                        
+                        <!-- رفع صورة من الجهاز -->
+                        <div class="upload-section">
+                            <h4>📤 رفع صورة من جهازك:</h4>
+                            <input type="file" id="uploadBgImage" accept="image/*" onchange="uploadBackgroundImage(event)">
+                            <p class="hint">اختر صورة من جهازك (JPG, PNG, WebP)</p>
+                        </div>
+                        
+                        <!-- رابط مخصص -->
+                        <div class="custom-bg">
+                            <h4>🔗 أو أدخل رابط صورة:</h4>
+                            <input type="url" id="customBgUrl" placeholder="https://example.com/image.jpg">
+                            <button onclick="setCustomBackground()" class="btn-small">تطبيق</button>
+                        </div>
+                        
+                        <!-- مساعدة للحصول على روابط -->
+                        <div class="help-box">
+                            <h4>💡 كيف تحصل على رابط صورة؟</h4>
+                            <p>Pinterest ما يشتغل مباشرة، استخدم هذي الطريقة:</p>
+                            <ol>
+                                <li>احفظ الصورة من Pinterest على جهازك</li>
+                                <li>ارفعها هنا مباشرة 👆</li>
+                            </ol>
+                            <p><strong>أو</strong> استخدم موقع رفع صور مجاني:</p>
+                            <a href="https://imgbb.com/" target="_blank" class="btn-external">🌐 افتح ImgBB لرفع صورة</a>
+                            <p class="hint">ارفع الصورة هناك → انسخ "Direct link" → الصقه هنا</p>
+                        </div>
+                        
+                        <div class="bg-preview">
+                            <label>معاينة الخلفية الحالية:</label>
+                            <div id="bgPreview" class="preview-box"></div>
+                        </div>
+                    </div>
+
+                    <!-- لون الموقع الرئيسي -->
+                    <div class="setting-group">
+                        <h3>اللون الرئيسي</h3>
+                        <div class="color-options" id="colorOptions">
+                            <!-- سيتم تحميلها بـ JavaScript -->
+                        </div>
+                    </div>
+                </div>
+
+                <div class="settings-section">
+                    <h2>📝 معلومات الموقع</h2>
+                    
+                    <div class="setting-group">
+                        <label>اسم الموقع:</label>
+                        <input type="text" id="siteName" class="setting-input">
+                    </div>
+                    
+                    <div class="setting-group">
+                        <label>وصف الموقع:</label>
+                        <input type="text" id="siteDescription" class="setting-input">
+                    </div>
+                    
+                    <div class="setting-group">
+                        <label>نص "عن الموقع":</label>
+                        <textarea id="aboutText" rows="4" class="setting-input"></textarea>
+                    </div>
+                    
+                    <div class="setting-group">
+                        <label>نص الفوتر:</label>
+                        <input type="text" id="footerText" class="setting-input">
+                    </div>
+                </div>
+
+                <div class="settings-actions">
+                    <button onclick="saveAllSettings()" class="btn-save-settings">💾 حفظ جميع الإعدادات</button>
+                    <button onclick="resetSettings()" class="btn-reset">🔄 استعادة الافتراضي</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal إضافة/تعديل قصيدة -->
+    <div id="poemFormModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeFormModal()">&times;</span>
+            <h2 id="formTitle">إضافة قصيدة جديدة</h2>
+            
+            <form id="poemForm">
+                <input type="hidden" id="poemId">
+                <div class="form-group">
+                    <label>عنوان القصيدة</label>
+                    <input type="text" id="poemTitle" required>
+                </div>
+                <div class="form-group">
+                    <label>اسم الشاعر</label>
+                    <input type="text" id="poemPoet" required>
+                </div>
+                <div class="form-group">
+                    <label>نص القصيدة كاملاً</label>
+                    <textarea id="poemText" rows="10" required></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn-save">حفظ</button>
+                    <button type="button" onclick="closeFormModal()" class="btn-cancel">إلغاء</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/settings-data.js"></script>
+    <script src="js/poems-data.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>
